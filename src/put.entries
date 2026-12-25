@@ -1,0 +1,2 @@
+# La unica entrada: el BASIC llama con USR (DEF USR=&HDD50: INI linea 52, MAIN linea 57100, SAMPLE linea 20)
+0xDD50   # un salto a la rutina, por encima de sus variables

@@ -1,0 +1,150 @@
+AUTOEXEC.BAS	A$()	los nombres de los mapas	the map names
+AUTOEXEC.BAS	AX	el cursor del editor: columna	the editor's cursor: column
+AUTOEXEC.BAS	AY	el cursor del editor: fila	the editor's cursor: row
+AUTOEXEC.BAS	BX	dónde estaba el cursor: columna	where the cursor was: column
+AUTOEXEC.BAS	BY	dónde estaba el cursor: fila	where the cursor was: row
+AUTOEXEC.BAS	B$	el nombre del fichero del mapa	the map's file name
+AUTOEXEC.BAS	C	el color de la raya de la cuadrícula	the colour of the grid line
+AUTOEXEC.BAS	C$	el número del mapa, en letra; en el editor, el nombre del fichero	the map number as text; in the editor, the file name
+AUTOEXEC.BAS	C()	el color de cada terreno	the colour of each kind of ground
+AUTOEXEC.BAS	CC	el terreno de la casilla que se deja	the ground of the square being left
+AUTOEXEC.BAS	D$	el nombre del mapa nuevo	the new map's name
+AUTOEXEC.BAS	DU	para gastar números al azar: no se lee	to use up random numbers: never read
+AUTOEXEC.BAS	I	cuentas	counter
+AUTOEXEC.BAS	I$	la tecla	the key
+AUTOEXEC.BAS	JX	el punto del plano pequeño: X	the dot on the small map: X
+AUTOEXEC.BAS	JY	el punto del plano pequeño: Y	the dot on the small map: Y
+AUTOEXEC.BAS	M	el mapa elegido, de 1 a 10	the chosen map, 1 to 10
+AUTOEXEC.BAS	Q$	las dos cifras que se van tecleando	the two digits being typed
+AUTOEXEC.BAS	RO	cuántos mapas hay en el disco	how many maps are on the disk
+AUTOEXEC.BAS	S$	el número del mapa nuevo, en letra	the new map's number as text
+AUTOEXEC.BAS	X	una columna	a column
+AUTOEXEC.BAS	Y	una fila	a row
+AUTOEXEC.BAS	X()	el cuartel enemigo de cada mapa: columna	each map's enemy headquarters: column
+AUTOEXEC.BAS	Y()	el cuartel enemigo de cada mapa: fila	each map's enemy headquarters: row
+*	A$()	los nombres de los pelotones propios	the names of your squads
+*	A()	los doce pelotones propios, con diez datos cada uno	your twelve squads, ten values each
+*	B$()	los nombres de los pelotones enemigos	the names of the enemy squads
+*	B()	los pelotones enemigos, con diez datos cada uno	the enemy squads, ten values each
+*	BC()	de terreno a número de color	from kind of ground to colour number
+*	CC()	de número de color a color	from colour number to colour
+*	C$()	los nombres de las órdenes	the names of the orders
+INI	C$	el nombre del fichero del mapa	the map's file name
+*	D()	1 si el pelotón propio entra en el ataque	1 if your squad joins the attack
+*	E()	1 si el pelotón enemigo cuenta en lo que se está haciendo	1 if the enemy squad counts in what is being done
+*	F()	las trece minas: columna y fila	the thirteen mines: column and row
+*	DU	para gastar números al azar, para lo que devuelve USR y, en MAIN, qué renglón de la lista se pinta	to use up random numbers, for what USR returns and, in MAIN, which line of the list is drawn
+*	EF	1 para pintar los puntos blancos y nada más; en MAIN nadie lo pone	1 to draw the white dots and nothing else; in MAIN nobody sets it
+*	FF	1 con trampas, 0 en combate real	1 when cheating, 0 in real combat
+*	FL	el nivel del enemigo, de 1 a 9	the enemy level, 1 to 9
+*	FM	el número del último pelotón enemigo	the number of the last enemy squad
+*	G$	la letra del pelotón que se pinta	the letter of the squad being drawn
+*	GG	un pelotón o el terreno de una casilla	a squad, or the ground of a square
+*	HX	la ventana: su columna en recuadros, de 1 a 10	the window: its column in blocks, 1 to 10
+*	HY	la ventana: su fila en recuadros	the window: its row in blocks
+*	IX	dónde estaba la ventana: columna	where the window was: column
+*	IY	dónde estaba la ventana: fila	where the window was: row
+*	I	cuentas; casi siempre, el pelotón	counter; nearly always, the squad
+*	I$	la tecla	the key
+*	J	cuentas; y si se ha encontrado algo	counter; and whether something was found
+*	J$	la tecla, en la ayuda	the key, in the help
+*	J1	cuentas; en las órdenes del enemigo, a cuántos ve	counter; in the enemy's orders, how many he sees
+*	K	cuentas; en las órdenes del enemigo, el compañero más cercano	counter; in the enemy's orders, the nearest companion
+*	KX	la primera columna que se ve en la ventana	the first column shown in the window
+*	KY	la primera fila que se ve en la ventana	the first row shown in the window
+*	LC	el número de color del punto que se pinta	the colour number of the dot being drawn
+*	LD	la línea de tiro: 0 no cuenta, 1 a medias, 2 del todo	the line of fire: 0 ignored, 1 half, 2 fully
+*	LO	cuentas, en la ayuda	counter, in the help
+*	LX	el punto del plano: X	the dot on the small map: X
+*	LY	el punto del plano: Y	the dot on the small map: Y
+INI	M	el número del mapa	the map number
+*	MF	cómo ha acabado: 1 cuartel tomado, 2 el comandante se ha ido, 0 lo demás	how it ended: 1 headquarters taken, 2 the commander left, 0 anything else
+*	MP	tus puntos de este turno	your points this turn
+*	MX	el cuartel enemigo: columna	the enemy headquarters: column
+*	MY	el cuartel enemigo: fila	the enemy headquarters: row
+*	OC	el terreno que hay bajo el punto que parpadea	the ground under the blinking dot
+*	OI	cuentas, en la ayuda	counter, in the help
+*	OO	el pelotón que parpadea en la ayuda	the squad blinking in the help
+*	OX	el punto que parpadea: X	the blinking dot: X
+*	OY	el punto que parpadea: Y	the blinking dot: Y
+*	TU	el turno	the turn
+INI	X	una columna al azar	a random column
+INI	Y	una fila al azar	a random row
+*	ZZ	lo probable que es que te vean al atacar en grupo: 0,6 u 0,85	how likely you are to be seen when attacking as a group: 0.6 or 0.85
+MAIN	A0	el terreno que cruza la línea de tiro	the ground crossed by the line of fire
+MAIN	A1	la línea de tiro: columna de salida	the line of fire: starting column
+MAIN	A2	la línea de tiro: fila de salida	the line of fire: starting row
+MAIN	A3	la línea de tiro: columna del blanco	the line of fire: target column
+MAIN	A4	la línea de tiro: fila del blanco	the line of fire: target row
+MAIN	A5	a qué distancia va	how far along it is
+MAIN	A6	la casilla que cruza: columna	the square being crossed: column
+MAIN	A7	la casilla que cruza: fila	the square being crossed: row
+MAIN	A8	la casilla anterior: columna	the previous square: column
+MAIN	A9	la casilla anterior: fila	the previous square: row
+MAIN	AC	el número de color bajo el punto que parpadea	the colour number under the blinking dot
+MAIN	AX	el punto que parpadea al dar órdenes: X	the dot blinking while orders are given: X
+MAIN	AY	el punto que parpadea al dar órdenes: Y	the dot blinking while orders are given: Y
+MAIN	BB	pelotones propios retirados; se cuenta y no se usa	your squads withdrawn; counted and not used
+MAIN	BN	hombres propios retirados	your men withdrawn
+MAIN	BP	los tiros propios del combate	your shots in the fight
+MAIN	D1	espera	wait
+MAIN	D9	espera	wait
+MAIN	DT	los enemigos que hay en la lucha	the enemies in the fight
+MAIN	DV	las bajas propias	your losses
+MAIN	DW	los aciertos	the hits
+MAIN	EB	pelotones enemigos retirados; se cuenta y no se usa	enemy squads withdrawn; counted and not used
+MAIN	EE	1 si en la casilla había enemigos	1 if there were enemies in the square
+MAIN	EN	hombres enemigos retirados	enemy men withdrawn
+MAIN	EP	los tiros del enemigo	the enemy's shots
+MAIN	F	cuántos pueden sumarse al fuego	how many can join the fire
+MAIN	F$	las dos cifras que se van tecleando	the two digits being typed
+MAIN	F1	cuántos pelotones pueden hacer algo aún	how many squads can still act
+MAIN	F2	cuántos enemigos ha encontrado la búsqueda	how many enemies the search found
+MAIN	FX	el recuadro donde se busca, o la casilla a la que se tira: columna	the block being searched, or the square being fired at: column
+MAIN	FY	lo mismo: fila	the same: row
+MAIN	FZ	el último enemigo encontrado al buscar; -1, ninguno	the last enemy found by searching; -1, none
+MAIN	G1	las bajas que se apuntan	the losses being noted
+MAIN	GF	1 para esperar la tecla sin el parpadeo	1 to wait for the key without blinking
+MAIN	I0	cuentas, en las minas	counter, for the mines
+MAIN	I1	1 si se ha pisado una mina	1 if a mine was stepped on
+MAIN	I4	el pelotón que se borra; y cuentas	the squad being wiped; and counter
+MAIN	I5	cuentas; y los pelotones enemigos deshechos	counter; and the enemy squads destroyed
+MAIN	I6	el enemigo al que se le da	the enemy being hit
+MAIN	I7	cuentas	counter
+MAIN	J2	cuántos pelotones propios quedan	how many of your squads are left
+MAIN	L	una distancia, o los tiros de un pelotón	a distance, or a squad's shots
+MAIN	LA	dónde se escribe el número que se teclea: X	where the typed number is written: X
+MAIN	LB	lo mismo: Y	the same: Y
+MAIN	LM$	el mensaje del disparo	the message after a shot
+MAIN	LR	lo que corta la línea de tiro: 2 bosque, 5 edificio, 0 nada	what blocks the line of fire: 2 woods, 5 building, 0 nothing
+MAIN	M	el pelotón que actúa; en las órdenes del enemigo, una distancia	the squad acting; in the enemy's orders, a distance
+MAIN	MT	se pone a 0 al tomar el cuartel y no la mira nadie: querría ser MP	set to 0 when the headquarters is taken and never looked at: it looks like a slip for MP
+MAIN	N	lo que se hace: 1 buscar, 2 moverse, 3 disparar	what is done: 1 search, 2 move, 3 fire
+MAIN	NX	el recuadro del que busca: columna	the searcher's block: column
+MAIN	NY	el recuadro del que busca: fila	the searcher's block: row
+MAIN	P	0xDD50, donde se le dejan los datos a END	0xDD50, where the data for END is left
+MAIN	PX	el cursor amarillo de antes; y dónde se escribe	the previous yellow cursor; and where to write
+MAIN	PY	lo mismo: Y	the same: Y
+MAIN	RO	cuántas veces puede disparar	how many times it may fire
+MAIN	RR	cuántas veces dispara	how many times it fires
+MAIN	SS	a por quién va el pelotón enemigo	whom the enemy squad is going for
+MAIN	SX	el paso: columnas; o el recuadro donde busca el enemigo	the step: columns; or the block the enemy searches
+MAIN	SY	el paso: filas; o el recuadro	the step: rows; or the block
+MAIN	TP	los puntos del enemigo este turno	the enemy's points this turn
+MAIN	XX	la casilla de la que se sale: columna	the square being left: column
+MAIN	YY	la casilla de la que se sale: fila	the square being left: row
+MAIN	Z1	el ángulo de la línea de tiro	the angle of the line of fire
+END	A	tus supervivientes	your survivors
+END	A()	los hombres que quedan en cada pelotón propio	the men left in each of your squads
+END	B	los supervivientes enemigos	the enemy survivors
+END	B()	los hombres que quedan en cada pelotón enemigo	the men left in each enemy squad
+END	BN	tus hombres retirados	your men withdrawn
+END	EN	los enemigos retirados	the enemy men withdrawn
+END	FF	1 con trampas, 0 en combate real	1 when cheating, 0 in real combat
+END	FM	el número del último pelotón enemigo	the number of the last enemy squad
+END	I	cuentas	counter
+END	I$	la tecla	the key
+END	MF	cómo ha acabado: 1 cuartel tomado, 2 el comandante se ha ido, 0 lo demás	how it ended: 1 headquarters taken, 2 the commander left, 0 anything else
+END	P	0xDD50, donde lo ha dejado MAIN	0xDD50, where MAIN left it
+END	SC	la puntuación	the score
+SAMPLE	I	lo que devuelve la rutina: no se mira	what the routine returns: never looked at

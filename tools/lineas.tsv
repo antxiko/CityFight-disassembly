@@ -1,0 +1,245 @@
+AUTOEXEC.BAS	60	65	Reserva la memoria de 0xDD2E en adelante: ahí van las coordenadas y el número del mapa, y el código máquina. CTRL+STOP no hace nada	Keeps the memory from 0xDD2E up for the map's coordinates and number and for the machine code. CTRL+STOP does nothing
+AUTOEXEC.BAS	70	70	Los errores de disco van a la 50000	Disk errors go to 50000
+AUTOEXEC.BAS	75	85	Los nombres de los mapas (A$) y dónde está cada cuartel enemigo (X, Y); la pantalla gráfica se abre para escribir en ella	The map names (A$) and where each enemy headquarters is (X, Y); the graphics screen is opened for writing
+AUTOEXEC.BAS	90	90	El color de cada terreno en el plano pequeño: llano negro, bosque verde, río celeste, carretera roja, edificio morado	The colour of each kind of ground on the small map: plain black, woods green, river light blue, road red, building purple
+AUTOEXEC.BAS	100	170	El título: TITLE-1 se carga en la página 1 mientras se ve la 0; se enseña, y mientras tanto TITLE-2 entra en la 0. Después, 8.000 vueltas de espera; no se puede saltar	The title: TITLE-1 is loaded into page 1 while page 0 is shown; then it is shown while TITLE-2 goes into page 0. Then a wait of 8,000 loops; it cannot be skipped
+AUTOEXEC.BAS	200	270	El menú: 1, jugar un mapa del disco; 2, el editor	The menu: 1, play a map from the disk; 2, the editor
+AUTOEXEC.BAS	10000	10020	El editor. Lee cuántos mapas hay (RO) y prueba a escribir en el disco. Con 1 a 9 mapas va derecho a dibujar	The editor. Reads how many maps there are (RO) and tries writing to the disk. With 1 to 9 maps it goes straight to drawing
+AUTOEXEC.BAS	10030	10070	Con diez mapas (o con ninguno) pide un disco recién formateado	With ten maps (or none) it asks for a newly formatted disk
+AUTOEXEC.BAS	10100	10180	Si el disco ya tiene MAPTITLE, pregunta si se borra lo que hay	If the disk already has a MAPTITLE, asks whether to erase what is there
+AUTOEXEC.BAS	10300	10300	No lo tenía: se puede usar	It had none: it can be used
+AUTOEXEC.BAS	10500	10570	Escribe un MAPTITLE nuevo: cero mapas y diez huecos con el nombre a base de 20 arrobas y el cuartel en 0,0	Writes a new MAPTITLE: no maps, and ten slots named with 20 at signs and the headquarters at 0,0
+AUTOEXEC.BAS	11000	11000	SCREEN 7. Desde aquí un error de disco corta el programa: ya no hay nadie que lo recoja	SCREEN 7. From here a disk error stops the program: nothing catches it any more
+AUTOEXEC.BAS	11100	11190	La leyenda de los cinco terrenos	The key to the five kinds of ground
+AUTOEXEC.BAS	12000	12220	Las dos cuadrículas: la grande de 36 x 36 casillas, para dibujar, y la pequeña, que será el plano	The two grids: the large one, 36 x 36 squares, for drawing, and the small one, which will become the map
+AUTOEXEC.BAS	12290	12600	Carga el mapa vacío (INI.DAT, todo llano) en la VRAM y explica las teclas	Loads the empty map (INI.DAT, all plain) into the VRAM and explains the keys
+AUTOEXEC.BAS	12900	12900	El cursor, en la casilla 1,1	The cursor at square 1,1
+AUTOEXEC.BAS	13000	13090	Las teclas: RETURN acaba, 1 a 5 ponen terreno, los cursores mueven una casilla y A, W, S, Z mueven nueve	The keys: RETURN finishes, 1 to 5 place ground, the cursor keys move one square and A, W, S, Z move nine
+AUTOEXEC.BAS	13100	13130	Una casilla	One square
+AUTOEXEC.BAS	13200	13230	Sin salirse del mapa	Without leaving the map
+AUTOEXEC.BAS	13300	13340	Repinta la casilla que se deja, con lo que haya en la VRAM, y marca la nueva en blanco	Repaints the square being left with whatever is in the VRAM, and marks the new one in white
+AUTOEXEC.BAS	14000	14200	Pone el terreno: una raya en la casilla grande, el número en la VRAM (0xF000) y tres por dos puntos en el plano pequeño	Places the ground: a strip in the large square, the number in the VRAM (0xF000) and three by two dots on the small map
+AUTOEXEC.BAS	15000	15050	¿Se guarda? Si no, al principio	Save it? If not, back to the start
+AUTOEXEC.BAS	15100	15500	Pide la casilla del cuartel enemigo, X e Y, con dos cifras: solo cuentan las dos últimas que se pulsan	Asks for the square of the enemy headquarters, X and Y, two digits: only the last two typed count
+AUTOEXEC.BAS	15505	15505	Comprueba que esté en el mapa. Pero pone AND donde hace falta OR: X = 0 se acepta si Y vale 1 o más, y al revés	Checks that it is on the map. But it says AND where OR is needed: X = 0 is accepted if Y is 1 or more, and the other way round
+AUTOEXEC.BAS	15510	15510	No puede estar en el río	It cannot be in the river
+AUTOEXEC.BAS	15520	15550	Se apunta para el hueco que toca	Kept for the next free slot
+AUTOEXEC.BAS	16000	16140	Guarda el mapa dos veces: MAPn.DAT, los números (de la VRAM), y MAPn.MAP, el dibujo del plano pequeño	Saves the map twice: MAPn.DAT, the numbers (from the VRAM), and MAPn.MAP, the picture of the small map
+AUTOEXEC.BAS	17000	17260	El nombre: hasta 20 letras, rellenado con espacios	The name: up to 20 characters, padded with spaces
+AUTOEXEC.BAS	17500	17570	Vuelve a escribir MAPTITLE entero, con un mapa más	Writes MAPTITLE again in full, with one more map
+AUTOEXEC.BAS	18000	18130	¿Jugarlo ya?	Play it now?
+AUTOEXEC.BAS	30000	30130	Elegir mapa: los nombres, de dos en dos, numerados desde 0	Choosing a map: the names, two by two, numbered from 0
+AUTOEXEC.BAS	30200	30250	Espera un número	Waits for a number
+AUTOEXEC.BAS	30300	30350	Enseña el plano (MAPn.MAP), carga los números en la VRAM y pregunta	Shows the small map (MAPn.MAP), loads the numbers into the VRAM and asks
+AUTOEXEC.BAS	30400	30430	Sí, no, o M para volver al menú. Vale también con el teclado en kana, donde N, Y y M escriben ミ, ン y も	Yes, no, or M for the menu. It also works with the keyboard in kana, where N, Y and M type ミ, ン and も
+AUTOEXEC.BAS	30600	30620	No: borra el plano y vuelve a preguntar	No: wipes the small map and asks again
+AUTOEXEC.BAS	32000	32250	Sí: deja en 0xDD2E, 0xDD2F y 0xDD30 la casilla del cuartel y el número del mapa, y prueba que el disco se pueda escribir	Yes: leaves the headquarters square and the map number at 0xDD2E, 0xDD2F and 0xDD30, and checks that the disk can be written to
+AUTOEXEC.BAS	32900	32990	Pasa a INI. Si el disco no lo tiene, a la 51000	On to INI. If the disk does not have it, to 51000
+AUTOEXEC.BAS	35000	35190	Un disco sin mapas: pide el bueno y empieza de nuevo	A disk with no maps: asks for the right one and starts again
+AUTOEXEC.BAS	35500	35620	Un disco sin el programa: pide el bueno y lo vuelve a intentar	A disk without the program: asks for the right one and tries again
+AUTOEXEC.BAS	40000	40020	Espera una tecla. Mientras, gasta números al azar: así cada partida sale distinta según lo que se tarde	Waits for a key. Meanwhile it uses up random numbers, so each game comes out different depending on how long you take
+AUTOEXEC.BAS	45000	45090	Lee MAPTITLE: cuántos mapas hay y, de cada uno de los diez huecos, el nombre y la casilla del cuartel	Reads MAPTITLE: how many maps there are and, for each of the ten slots, the name and the headquarters square
+AUTOEXEC.BAS	50000	50010	Falta un fichero (error 53): no es un disco de mapas. Con cualquier otro error, el programa se para	A file is missing (error 53): not a map disk. Any other error stops the program
+AUTOEXEC.BAS	51000	51500	Lo mismo, cuando lo que falta es INI; con cualquier otro error, desde el principio	The same when INI is what is missing; any other error starts from the beginning
+AUTOEXEC.BAS	59000	59030	Prueba a escribir: graba dos bytes en un fichero TEST y lo borra. Su ficha borrada sigue en el directorio del disco	Tries writing: saves two bytes in a file called TEST and deletes it. Its deleted entry is still in the disk's directory
+AUTOEXEC.BAS	59100	59160	El disco está protegido: pide que se quite la protección y lo vuelve a probar	The disk is write-protected: asks for the tab to be changed and tries again
+AUTOEXEC.BAS	59500	59900	El error 68 es el de disco protegido; con otro, desde el principio	Error 68 is the write-protect one; any other starts from the beginning
+AUTOEXEC.BAS	61000	61000	CTRL+STOP: nada	CTRL+STOP: nothing
+INI	1	6	El letrero del autor: «City Fight Main Program - 1 for MSX-2 ver.6/11, Computer Game System & Program by Yasunori Tanioka»	The author's label: "City Fight Main Program - 1 for MSX-2 ver.6/11, Computer Game System & Program by Yasunori Tanioka"
+INI	7	7	Cualquier error devuelve al título; CTRL+STOP no hace nada	Any error goes back to the title; CTRL+STOP does nothing
+INI	8	8	El número del mapa que ha dejado AUTOEXEC	The map number left by AUTOEXEC
+INI	9	9	Carga el código máquina	Loads the machine code
+INI	10	15	La pantalla: el rótulo, el plano del mapa y, en la página 1, los cinco dibujos de terreno	The screen: the banner, the small map and, on page 1, the five ground tiles
+INI	52	58	El mapa a la VRAM (0xF000), y dónde va la ventana: columna 48, línea 27	The map to the VRAM (0xF000), and where the window goes: column 48, line 27
+INI	60	72	Los recuadros negros y la primera vista: la casilla 1,1	The black panels and the first view: square 1,1
+INI	90	110	Avisa: en el modo trampas, la tecla / del teclado numérico ayuda	A notice: in cheat mode, the / key on the numeric keypad helps
+INI	60606	60607	Las tablas. A son los doce pelotones propios y B hasta 25 enemigos, con diez datos cada uno: 0 carga completa, 1 cargas que quedan, 2 clavado (1 por bajas, 2 por orden), 3 orden, 4 hombres, 5 y 6 casilla, 7 hay enemigos en la misma casilla, 8 acciones gastadas, 9 a la vista del otro	The tables. A is your twelve squads and B up to 25 enemy ones, with ten values each: 0 full load, 1 loads left, 2 pinned (1 by losses, 2 by order), 3 order, 4 men, 5 and 6 square, 7 enemies in the same square, 8 actions used, 9 seen by the other side
+INI	60609	60609	BC pasa de terreno a número de color, y CC de ahí al color: llano negro, bosque verde, río celeste, carretera roja, edificio morado; los propios van en blanco y los enemigos en azul	BC turns a kind of ground into a colour number, and CC that into a colour: plain black, woods green, river light blue, road red, building purple; yours go in white and the enemy in blue
+INI	60610	60616	Los doce propios, todos con 10 cargas: el comandante (un hombre solo), nueve pelotones de fusileros y dos de ametralladoras, de cinco hombres	Your twelve, all with 10 loads: the commander (a single man), nine rifle squads and two machine-gun squads, of five men
+INI	60617	60618	Los nombres de las órdenes, tal como salen en la lista	The names of the orders, as shown in the list
+INI	60620	60626	Primera pregunta: ¿cuentan los obstáculos en la línea de tiro? No, a medias o del todo	First question: do obstacles block the line of fire? No, half or fully
+INI	60627	60632	Segunda: con trampas (se puede ver al enemigo) o combate real. ZZ es lo probable que es que te vean al disparar en grupo: 60 u 85 de cada cien	Second: cheating (you can look at the enemy) or real combat. ZZ is how likely you are to be seen when firing as a group: 60 or 85 in a hundred
+INI	60633	60635	Solo en combate real: trece minas, cada una cerca de la casilla 12,8 (seis de cada diez) o de la 27,18, a siete como mucho	Real combat only: thirteen mines, each near square 12,8 (six in ten) or 27,18, at most seven away
+INI	60636	60642	Tercera: el nivel del enemigo, del 1 al 9. Tendrá 5 pelotones más dos por nivel, y a veces uno más, sin contar al comandante	Third: the enemy level, 1 to 9. He will have 5 squads plus two per level, and sometimes one more, not counting the commander
+INI	60643	60643	Más o menos dos de cada tres serán fusileros; el resto, ametralladoras	About two in three will be riflemen; the rest, machine guns
+INI	60644	60650	Los enemigos: el comandante es el 0	The enemy squads: number 0 is the commander
+INI	60651	60652	Cuarta: cómo se entra. 1 concentrados, 2 en paracaídas, 3 infiltrados	Fourth: how you go in. 1 concentrated, 2 by parachute, 3 infiltrated
+INI	60653	60655	Los paracaidistas caen de la fila 25 para abajo; los infiltrados, de la 31	Paratroopers land from row 25 down; infiltrators, from 31
+INI	60656	60658	Una casilla al azar, entre las columnas 7 y 30. Si no es río, ahí se queda	A random square, between columns 7 and 30. If it is not river, there it stays
+INI	60659	60659	En el río, los infiltrados prueban otra vez sin más	In the river, infiltrators simply try again
+INI	60660	60663	Los paracaidistas, no: el enemigo puede verlos y, la mitad de las veces, se pierde un hombre; luego se vuelve a tirar. El comandante, que va solo, puede morir antes de empezar	Paratroopers do not: the enemy may see them and, half the time, a man is lost; then they drop again. The commander, who is alone, may die before the start
+INI	60664	60664	El siguiente	The next one
+INI	60665	60668	Concentrados: abajo a la derecha, cada uno en su sitio fijo	Concentrated: bottom right, each in a fixed place
+INI	60669	60675	El enemigo: su comandante, en el cuartel; los cuatro primeros pelotones, a una casilla como mucho; y los demás, al azar entre las casillas 10 y 27, sin caer al río	The enemy: his commander at the headquarters; the first four squads at most one square away; and the others at random between squares 10 and 27, never in the river
+INI	60676	60676	Pinta la ventana de abajo a la derecha y los puntos blancos de los propios	Draws the bottom right window and the white dots of your squads
+INI	60677	60677	Lo guarda todo en DATA, dice dónde está el cuartel enemigo y pasa a MAIN	Saves everything in DATA, tells where the enemy headquarters is and goes on to MAIN
+INI	60678	60680	Espera una tecla, gastando números al azar, y pita	Waits for a key, using up random numbers, and beeps
+INI	60681	60681	Borra el recuadro de los mensajes	Wipes the message panel
+INI	60682	60695	La ventana: su marco en el plano, las coordenadas, el terreno (con el código máquina) y encima los propios, con su letra, y los enemigos vistos, con un asterisco	The window: its frame on the small map, the coordinates, the ground (with the machine code) and on top your squads, with their letter, and the enemies seen, with an asterisk
+INI	60696	60699	Los puntos blancos de los propios en el plano. INI solo usa esto	The white dots of your squads on the small map. INI only uses this much
+INI	60700	60727	La ayuda, igual que la de MAIN. En INI no llega nadie: la única llamada pone EF a 1 y vuelve antes	The help, the same as in MAIN. Never reached in INI: the only call sets EF to 1 and returns before
+INI	60728	60732	Un punto (tres por dos) del plano, del color del terreno o del que diga LC	A dot (three by two) on the small map, in the colour of the ground or of LC
+INI	60733	60744	El turno, los puntos y las casillas de la lista: repetidos de MAIN, y aquí sin usar	The turn, the points and the list entries: repeated from MAIN, and unused here
+INI	60745	60752	Mueve la ventana sin salirse del mapa	Moves the window without leaving the map
+INI	60753	60758	La letra de un pelotón propio, en el plano y en la ventana	The letter of one of your squads, on the small map and in the window
+INI	61000	61490	Escribe DATA: las tablas y los ajustes, un número por renglón. Es la única forma de pasárselo a MAIN; no es una partida guardada que se pueda recuperar	Writes DATA: the tables and the settings, one number per line. It is the only way to hand them to MAIN; it is not a saved game you can come back to
+INI	61800	61800	Nadie llega aquí	Nobody gets here
+INI	62000	62100	CTRL+STOP: nada. Un error: al título	CTRL+STOP: nothing. An error: to the title
+MAIN	5	20	Las tablas, como en INI. Cualquier error devuelve al título; CTRL+STOP no hace nada	The tables, as in INI. Any error goes back to the title; CTRL+STOP does nothing
+MAIN	70	210	Lee DATA y recoge la casilla del cuartel enemigo	Reads DATA and picks up the square of the enemy headquarters
+MAIN	300	300	Borra los mensajes y va a contar los puntos del primer turno	Wipes the messages and goes to count the points of the first turn
+MAIN	1000	1000	EMPIEZA EL TURNO: la lista de los pelotones	THE TURN BEGINS: the squad list
+MAIN	1010	1070	Uno a uno, los propios. Al que está clavado no se le puede ordenar nada	Your squads, one by one. Pinned ones cannot be given orders
+MAIN	1100	1200	La orden: 0 nada, 1 buscar, 2 vigilar y moverse, 3 avanzar, 4 disparar, 5 cuerpo a tierra. Con / sale la ayuda, y los cursores mueven la ventana	The order: 0 none, 1 search, 2 guard and move, 3 advance, 4 fire, 5 take cover. / shows the help, and the cursor keys move the window
+MAIN	1210	1302	Las órdenes del enemigo. Primero cuenta cuántos propios quedan (J2) y a cuántos ve (J1)	The enemy's orders. First he counts how many of yours are left (J2) and how many he sees (J1)
+MAIN	1304	1304	El que está clavado o muerto, nada	Pinned or dead ones get none
+MAIN	1305	1305	El comandante enemigo siempre dispara; y si ve a más de la mitad, disparan todos	The enemy commander always fires; and if he sees more than half of yours, they all do
+MAIN	1306	1306	Del pelotón 6 en adelante, si los tuyos lo han visto, la mitad de las veces va a por uno de los doce propios, elegido al azar aunque esté muerto	From squad 6 on, if yours have seen it, half the time it goes for one of your twelve, picked at random even if dead
+MAIN	1310	1310	Con tres hombres o más (o con cuatro, a cara o cruz): dispara si lo han visto o si ha tenido a alguien en su casilla; si no, a cara o cruz entre disparar y buscar	With three men or more (or four, on the toss of a coin): it fires if it has been seen or has had someone in its square; if not, fire or search on the toss of a coin
+MAIN	1320	1390	Con pocos hombres, busca al compañero de tres o más que tenga más cerca. La distancia en Y está mal: suma las dos en vez de restarlas, así que cuenta de más y gana el que está más arriba	With few men left, it looks for the nearest companion with three or more. The Y distance is wrong: it adds the two instead of subtracting, so it comes out too long and the one further up wins
+MAIN	1400	1400	Si no queda ningún compañero así, huye hacia arriba	If no such companion is left, it flees upwards
+MAIN	1410	1420	Si le sale lejos, cuerpo a tierra; si no, va a juntarse con él. El destino lo apunta en la casilla de la carga completa	If it comes out far, it takes cover; if not, it goes to join it. The destination is written over the "full load" value
+MAIN	1490	1490	El siguiente	The next one
+MAIN	1900	2650	LAS ACCIONES: una tuya y una del enemigo, por turnos, hasta que a los dos se les acaban los puntos	THE ACTIONS: one of yours and one of the enemy's, in turns, until both run out of points
+MAIN	2990	2990	Otra vez	Again
+MAIN	3000	3490	FIN DEL TURNO. Los propios que comparten casilla con un enemigo: se avisa y se apunta en los dos	END OF THE TURN. Your squads sharing a square with an enemy: you are told, and both are marked
+MAIN	4000	4040	La munición se repone sola, pero solo al que la tiene justo a cero. Lo que haya por debajo de cero no se repone nunca	Ammunition is refilled by itself, but only for squads at exactly zero. Anything below zero is never refilled
+MAIN	4020	4020	Siempre se cumple: aquí la munición es cero	Always true: ammunition is zero here
+MAIN	4030	4030	Una de cada dos fallaría, pero no se llega nunca	One in two would fail, but this is never reached
+MAIN	4050	4090	El aviso	The message
+MAIN	4300	4310	«Fallo al reponer munición»: el texto que no sale nunca	"Ammunition refill failed": the text that is never shown
+MAIN	4490	4490	El siguiente	The next one
+MAIN	4500	4990	Al enemigo, la mitad de las veces, y le pone lo que haya en la casilla 0, que las líneas 1306, 1400 y 1420 pueden haber cambiado	For the enemy, half the time, and it gets whatever is in value 0, which lines 1306, 1400 and 1420 may have changed
+MAIN	5000	5080	A cada pelotón clavado: ¿se levanta? Hay 2.000 vueltas para contestar	For each pinned squad: does it get up? You have 2,000 loops to answer
+MAIN	5100	5110	Si se tiró por orden, siempre; si fue por bajas, una de cada dos	If it took cover by order, always; if because of losses, one in two
+MAIN	5300	5490	Se levanta	It gets up
+MAIN	5500	5990	Los del enemigo, igual y sin preguntar	The enemy's, the same and without asking
+MAIN	7000	7190	Los puntos del turno siguiente: dos por pelotón vivo, para cada bando	The points of the next turn: two per living squad, for each side
+MAIN	7200	7300	Se acaba si un bando se queda sin nadie, si se ha tomado el cuartel o si el comandante se ha ido	It ends if one side has nobody left, if the headquarters has been taken or if the commander has left
+MAIN	7500	7510	Y también por tiempo: 45 turnos en combate real o 30 con trampas, más dos por nivel, más de 0 a 9 al azar que se vuelven a tirar cada turno	And also by time: 45 turns in real combat or 30 when cheating, plus two per level, plus a random 0 to 9 drawn again every turn
+MAIN	7550	7600	Otro turno	Another turn
+MAIN	8000	8900	A END: deja en 0xDD50 cómo ha acabado y los hombres que quedan de cada pelotón	On to END: leaves at 0xDD50 how it ended and the men left in each squad
+MAIN	8990	8990	No llega nadie: RUN no vuelve	Nobody gets here: RUN does not come back
+MAIN	10000	10040	TU ACCIÓN. Cuenta los pelotones que aún pueden hacer algo; si no hay, se acabaron los puntos	YOUR ACTION. Counts the squads that can still do something; if none, the points are gone
+MAIN	10050	10140	¿Quién? De la A a la L; 0 deja pasar un punto y @ los deja pasar todos	Who? A to L; 0 passes one point and @ passes them all
+MAIN	10200	10210	Lo enseña en la ventana	Shows it in the window
+MAIN	10220	10340	Lo que hace depende de su orden: 1 busca dos veces, 3 se mueve dos veces, 4 dispara una y gasta dos puntos, y 2 hace una cosa y la otra, en el orden que se quiera	What it does depends on its order: 1 searches twice, 3 moves twice, 4 fires once for two points, and 2 does one of each, in the order you like
+MAIN	10500	10520	Apunta la acción y gasta un punto	Notes the action and spends a point
+MAIN	10530	10590	¿Llega la orden? Muerto el comandante, falla una de cada cuatro. Vivo pero lejos (si las casillas de diferencia en X por las de diferencia en Y pasan de 100), fallan nueve de cada diez. La acción se pierde igual	Does the order get through? With the commander dead, one in four fails. Alive but far (if the squares apart in X times those apart in Y exceed 100), nine in ten fail. The action is lost all the same
+MAIN	10600	10600	Buscar, moverse o disparar	Search, move or fire
+MAIN	10700	10890	Si al buscar se ha visto a un enemigo, pueden tirarle los que tienen orden de disparar y están a ocho casillas o menos con la línea de tiro libre	If searching has found an enemy, those with orders to fire who are within eight squares with a clear line of fire may shoot at him
+MAIN	11000	11190	Se pregunta uno a uno. Cada hombre suma 4 tiros, y 10 con ametralladora	They are asked one by one. Each man adds 4 shots, and 10 with a machine gun
+MAIN	11200	11300	Y se dispara. Pero se dispara a la casilla FX,FY, que aquí es el recuadro donde se ha buscado (de 1 a 12), no la casilla del enemigo	And they fire. But they fire at square FX,FY, which here is the block that was searched (1 to 12), not the enemy's square
+MAIN	14000	14100	Repinta la ventana y vuelve	Redraws the window and returns
+MAIN	15000	15110	LA ACCIÓN DEL ENEMIGO. Un pelotón al azar entre los que pueden	THE ENEMY'S ACTION. A random squad among those that can act
+MAIN	15200	15250	Un punto, y según su orden	One point, and according to its order
+MAIN	15300	15390	Busca en un recuadro de tres por tres a dos recuadros como mucho, al azar. Ve al 80 por ciento de los que haya, y a la mitad de los clavados. La línea de tiro no le importa	He searches a random three-by-three block at most two blocks away. He sees 80 per cent of whoever is there, and half of the pinned ones. He does not need a clear line of sight
+MAIN	15600	15600	Huye: hacia arriba, en línea recta	It flees: straight up
+MAIN	15605	15610	Hacia un pelotón tuyo (de -10 para abajo) o hacia un compañero, un paso	Towards one of your squads (-10 and below) or a companion, one step
+MAIN	15650	15680	Si hay río o se sale, un paso al azar, hasta quince intentos	If there is river or the edge, a random step, up to fifteen tries
+MAIN	15700	15700	Por arriba se sale del mapa: se da por retirado	He leaves by the top of the map: counted as withdrawn
+MAIN	15705	15710	Se mueve y se deja de ver	He moves and is no longer seen
+MAIN	15720	15720	Si llega a su compañero, se junta con él. Pero si iba a por uno de los tuyos, SS es el número de ese y se compara con el enemigo del mismo número: cuando es el suyo propio, se junta consigo mismo y desaparece	If he reaches his companion, he joins it. But if he was going for one of yours, SS is that squad's number and it is compared with the enemy squad of the same number: when that is his own, he joins himself and vanishes
+MAIN	15750	15750	Se borra	Wiped
+MAIN	16000	16100	Dispara al último de la lista de los que ve a ocho casillas o menos con la línea de tiro libre: las ametralladoras, las primeras	He fires at the last on the list among those he sees within eight squares with a clear line of fire: the machine guns come first
+MAIN	16150	16150	El aviso	The message
+MAIN	16160	16160	Aquí se gasta una carga, pero la del que recibe los tiros	One load is spent here, but it is that of the squad being shot at
+MAIN	16200	16240	Cuatro tiros por hombre, doce con ametralladora, la mitad si el blanco está clavado. Cada tiro acierta 16 de cada 100 veces, y suena un pitido por tiro. El terreno no protege	Four shots per man, twelve with a machine gun, half if the target is pinned. Each shot hits 16 times in 100, and there is a beep per shot. The ground gives no cover
+MAIN	16250	16270	Las bajas. El que las tiene queda clavado	The losses. A squad that takes some is pinned
+MAIN	18900	18900	No llega nadie	Nobody gets here
+MAIN	20000	20030	BUSCAR. El mapa va por recuadros de tres por tres casillas, 12 por 12	SEARCHING. The map goes by blocks of three by three squares, 12 by 12
+MAIN	20100	20190	Un marco amarillo que se mueve con los cursores, a dos recuadros como mucho	A yellow frame moved with the cursor keys, at most two blocks away
+MAIN	20250	20260	RETURN: ahí	RETURN: there
+MAIN	20300	20320	Los enemigos de ese recuadro	The enemies in that block
+MAIN	20325	20325	Al que ya se había visto basta con tenerlo a tiro	One already seen only needs a clear line
+MAIN	20330	20330	En bosque, en edificio o clavado se escapa el 40 por ciento	In woods, in a building or pinned, 40 per cent get away
+MAIN	20335	20335	Y otro 17,5 por ciento, siempre	And another 17.5 per cent, always
+MAIN	20340	20340	Y otro 20 si no está avanzando	And another 20 if he is not advancing
+MAIN	20350	20350	Y si algo tapa la línea de tiro	And if something blocks the line of fire
+MAIN	20360	20500	Visto: su casilla se dice y se pinta. FZ se queda con el último	Seen: his square is told and drawn. FZ keeps the last one
+MAIN	20910	20910	Listo	Done
+MAIN	25000	25060	MOVERSE, con los números del teclado como una rosa de los vientos	MOVING, with the number keys as a compass
+MAIN	25100	25160	La tecla, a pasos en X y en Y	The key, turned into steps in X and Y
+MAIN	25200	25230	No se sale del mapa... salvo por abajo	You cannot leave the map... except by the bottom
+MAIN	25250	25250	Ni se entra en el río	Nor enter the river
+MAIN	25260	25320	Se mueve; al moverse, el enemigo deja de verlo	It moves; on moving, the enemy loses sight of it
+MAIN	25400	25415	Se repinta	Redrawn
+MAIN	25417	25417	El cuartel enemigo: victoria. Aquí pone MT = 0 y no MP = 0, y hay que gastar los puntos que queden	The enemy headquarters: victory. It says MT = 0 and not MP = 0, and the points left must still be spent
+MAIN	25418	25418	En combate real, las minas	In real combat, the mines
+MAIN	25420	25900	¿Asalto a la casilla? Cuesta otro punto	Assault the square? It costs another point
+MAIN	26000	26130	Salir por abajo es retirarse: esos hombres se salvan. Si es el comandante, se acaba la partida	Leaving by the bottom is withdrawing: those men are saved. If it is the commander, the game ends
+MAIN	30000	30095	DISPARAR. Si el turno empezó con enemigos en la misma casilla, se lucha a bocajarro con todos los que haya	FIRING. If the turn began with enemies in the same square, it is a point-blank fight with all of them
+MAIN	30100	30200	Se pueden sumar los propios de esa casilla que tengan orden de disparar. Tampoco aquí se pone BP a cero antes	Your squads in that square with orders to fire may join in. BP is not set to zero first here either
+MAIN	30500	30510	A distancia. El comandante puede tirar una vez; los fusileros, dos; las ametralladoras, tres; y no más que cargas tengan	At a distance. The commander may fire once; riflemen, twice; machine guns, three times; and no more than their loads
+MAIN	30600	30790	La lista de los enemigos vistos a ocho casillas o menos, con la línea de tiro libre	The list of enemies seen within eight squares, with a clear line of fire
+MAIN	30800	30830	¿Se dispara?	Fire?
+MAIN	30840	30880	¿Cuántas veces? Si no quedan cargas (0 o menos) ningún número vale, y de aquí no se sale	How many times? With no loads left (0 or less) no number is accepted, and there is no way out
+MAIN	30900	30970	La casilla, a mano, dos cifras para X y dos para Y: se puede tirar a ciegas	The square, typed in, two digits for X and two for Y: you may fire blind
+MAIN	30980	30990	Lo que pare el tiro por el camino: un edificio o un árbol	Whatever stops the shot on the way: a building or a tree
+MAIN	31000	31100	El primer enemigo que haya en esa casilla, se vea o no	The first enemy in that square, seen or not
+MAIN	31200	31230	Cuatro tiros por hombre, diez con ametralladora; la mitad si el blanco está en bosque o en un edificio. Aciertan 16 de cada 100	Four shots per man, ten with a machine gun; half if the target is in woods or a building. 16 in 100 hit
+MAIN	31240	31260	El resultado. Al enemigo las bajas no lo dejan clavado	The result. Losses do not pin the enemy
+MAIN	31900	32000	Una de cada cinco veces, el enemigo ve de dónde sale el tiro. Se descuentan las cargas	One time in five, the enemy sees where the shot came from. The loads are taken off
+MAIN	35000	35090	EL ASALTO. Se pueden sumar los que estaban en la casilla de salida y no han actuado. Tres tiros por hombre, dos con ametralladora, y se gasta una carga aunque no quede. BP no se pone a cero antes: arrastra lo de los combates anteriores	THE ASSAULT. Those who were in the starting square and have not acted may join. Three shots per man, two with a machine gun, and a load is spent even if there is none. BP is not set to zero first: it carries over from earlier fights
+MAIN	35100	35190	Los defensores: cuatro tiros por hombre; la ametralladora, doce si tenía orden de disparar y uno si no; la mitad si está clavado. Sin munición, nada	The defenders: four shots per man; a machine gun, twelve if it had orders to fire and one if not; half if pinned. Without ammunition, none
+MAIN	35200	35200	No había nadie	There was nobody
+MAIN	36000	36000	A luchar	To the fight
+MAIN	40000	40097	El fuego conjunto de la línea 11300: los enemigos que haya en FX,FY. Como FX y FY son de recuadro y no de casilla, casi nunca hay ninguno	The joint fire of line 11300: the enemies in FX,FY. As FX and FY are block and not square numbers, there is hardly ever one
+MAIN	40100	40150	Se tiran los dados y se dice si hay daño, haya alguien o no	The dice are thrown and damage is announced, whether anybody is there or not
+MAIN	40200	40500	Se reparte entre los que haya	It is shared out among whoever is there
+MAIN	40600	41000	Cuántos pelotones han caído	How many squads have fallen
+MAIN	45000	45150	CUERPO A CUERPO. Un dado por tiro: acierta uno de cada cinco	CLOSE COMBAT. One die per shot: one in five hits
+MAIN	45200	45320	No puede haber más bajas que hombres. Se dice el resultado	There cannot be more losses than men. The result is told
+MAIN	45400	45490	Se reparten las tuyas, de una en una y al azar. Con cero bajas también se da la primera vuelta, y puede caer uno de todas formas	Yours are shared out, one at a time and at random. With zero losses the first round is still made, and one man may fall all the same
+MAIN	45500	45600	Las del enemigo, igual	The enemy's, the same way
+MAIN	46000	46000	Listo	Done
+MAIN	50000	50020	Espera una tecla, gastando números al azar, y pita	Waits for a key, using up random numbers, and beeps
+MAIN	50100	50200	LA LÍNEA DE TIRO de A1,A2 a A3,A4. Con LD = 0 está siempre libre. El ángulo, con el arco tangente; en la misma fila lo pone a mano, siempre hacia la derecha: si el blanco está a la izquierda, mira donde no es	THE LINE OF FIRE from A1,A2 to A3,A4. With LD = 0 it is always clear. The angle, by arc tangent; on the same row it is set by hand, always to the right: if the target is to the left, it looks the wrong way
+MAIN	50210	50250	Casilla a casilla, sin contar la primera ni la última	Square by square, without the first and the last
+MAIN	50260	50260	Del todo: un edificio la corta siempre y un bosque, una de cada dos	Fully: a building always blocks it, and woods one time in two
+MAIN	50270	50270	A medias: el edificio, una de cada dos, y el bosque, una de cada cuatro	Half: a building one time in two, and woods one in four
+MAIN	50390	50490	LR queda a 0 si está libre; si no, con lo que la corta	LR is left at 0 if clear; if not, with what blocks it
+MAIN	50500	50640	Espera una tecla mientras el punto del pelotón parpadea en el plano	Waits for a key while the squad's dot blinks on the small map
+MAIN	51000	51000	Borra el recuadro de los mensajes	Wipes the message panel
+MAIN	51500	51500	Un pelotón propio deshecho: sus dos puntos se pierden	One of your squads destroyed: its two points are lost
+MAIN	51600	51900	Se borra del plano, de la ventana y de la lista	Wiped from the small map, the window and the list
+MAIN	52000	52000	Borra la lista	Wipes the list
+MAIN	52500	52800	Dos esperas, larga y corta	Two waits, long and short
+MAIN	53000	53140	Pide un número de dos cifras	Asks for a two-digit number
+MAIN	54000	54030	«Pulsa una tecla»: nadie lo llama	"Hit Any Key": never called
+MAIN	55000	55560	La lista: letra, nombre, casilla, hombres, cargas y orden	The list: letter, name, square, men, loads and order
+MAIN	56000	56220	Espera una tecla. Los cursores mueven la ventana tres recuadros y siguen esperando	Waits for a key. The cursor keys move the window three blocks and it goes on waiting
+MAIN	56500	56510	La ventana, encima de un pelotón	The window, onto a squad
+MAIN	56900	56910	Vacía el teclado	Empties the keyboard
+MAIN	57000	57200	LA VENTANA de 9 x 9 casillas: marco, coordenadas, terreno (con el código máquina), propios y enemigos vistos	THE WINDOW of 9 x 9 squares: frame, coordinates, ground (with the machine code), your squads and the enemies seen
+MAIN	58000	58050	LA AYUDA (tecla /): los puntos blancos de los propios en el plano	THE HELP (/ key): the white dots of your squads on the small map
+MAIN	58060	58150	Con trampas, también los de todos los enemigos, en azul	When cheating, those of all the enemies too, in blue
+MAIN	58160	58270	Las letras de la A a la L hacen parpadear a ese pelotón; RETURN sale	The letters A to L make that squad blink; RETURN leaves
+MAIN	58290	58360	Se quitan los enemigos que no se habían visto	The enemies not yet seen are taken off
+MAIN	58500	58690	Un punto (tres por dos) del plano, del color del terreno o del que diga LC	A dot (three by two) on the small map, in the colour of the ground or of LC
+MAIN	59000	59120	El turno y los puntos	The turn and the points
+MAIN	59200	59400	La lista: borra la letra del que ha acabado, y pone sus cargas o su casilla	The list: wipes the letter of a squad that has finished, and writes its loads or square
+MAIN	59900	59960	Mueve la ventana sin salirse del mapa	Moves the window without leaving the map
+MAIN	60000	60090	La letra de un pelotón propio, en el plano y en la ventana	The letter of one of your squads, on the small map and in the window
+MAIN	60100	60140	Bajas en un pelotón propio: queda clavado y sin orden	Losses in one of your squads: it is pinned and loses its order
+MAIN	60150	60180	Quita a un pelotón de su casilla	Takes a squad off its square
+MAIN	60200	60240	Las minas: de uno a tres hombres. No se gastan: la misma vuelve a estallar	The mines: one to three men. They are not used up: the same one goes off again
+MAIN	60400	60490	Un enemigo a la vista	An enemy in sight
+MAIN	60500	60590	Un pelotón enemigo deshecho	An enemy squad destroyed
+MAIN	60800	60850	El mensaje del disparo	The message after a shot
+MAIN	60900	60900	Borra la letra de la lista	Wipes the letter in the list
+MAIN	61000	61100	Un error: al título. CTRL+STOP: nada	An error: to the title. CTRL+STOP: nothing
+END	10	11	Un error: al título; CTRL+STOP, nada	An error: to the title; CTRL+STOP, nothing
+END	20	50	Lo que ha dejado MAIN en 0xDD50: cómo acabó, los pelotones enemigos, los hombres retirados de cada lado, el modo, y los que quedan en cada pelotón	What MAIN left at 0xDD50: how it ended, the enemy squads, the men withdrawn on each side, the mode, and those left in each squad
+END	100	120	Pantalla de texto; los puntos, a cero	Text screen; the score at zero
+END	130	140	Tomar el cuartel vale 1.000 puntos; que se vaya el comandante, 1.000 menos	Taking the headquarters is worth 1,000 points; the commander leaving, 1,000 less
+END	150	210	Supervivientes, muertos y retirados de cada bando. Cada muerto propio quita 20 puntos y cada enemigo los da. Los tuyos eran 56	Survivors, dead and withdrawn on each side. Each of your dead takes 20 points and each enemy gives them. You had 56
+END	220	310	El veredicto: más de 1.200, más de 700, más de 200, más de -200, o menos; con una frase para el combate real y otra para el modo trampas	The verdict: over 1,200, over 700, over 200, over -200, or less; with one sentence for real combat and another for cheat mode
+END	320	320	Y una más si se pasa de 700 con trampas	And one more for over 700 when cheating
+END	330	360	Una tecla, y al título	A key, and back to the title
+END	370	370	No llega nadie	Nobody gets here
+END	61000	61100	Un error: al título. CTRL+STOP: nada	An error: to the title. CTRL+STOP: nothing
+SAMPLE	5	15	Un programa de prueba que se quedó en el disco: ningún otro lo llama. Carga el código máquina, el rótulo, el mapa 2 y los terrenos	A test program left on the disk: no other calls it. Loads the machine code, the banner, map 2 and the ground tiles
+SAMPLE	20	60	La misma preparación que en INI	The same set-up as in INI
+SAMPLE	100	150	Los recuadros de la pantalla, en azul	The screen panels, in blue
+SAMPLE	930	999	Pinta la ventana y se queda ahí para siempre	Draws the window and stays there for ever

@@ -1,0 +1,126 @@
+# City Fight (Pony, 1986): el codigo maquina, PUT.BIN. Los nombres y los comentarios son nuestros.
+
+B 0xdd50 ===== PUT.BIN: PINTAR LA VENTANA DE 9 x 9 CASILLAS =====
+B 0xdd50 Es todo el codigo maquina del juego: 287 bytes que INI carga en 0xDD50 (linea 9). Lo demas es BASIC.
+B 0xdd50 
+B 0xdd50 El mapa esta en la VRAM, desde 0xF000: 36 filas de 36 bytes, uno por casilla (1 llano, 2 bosque, 3 rio, 4 carretera, 5 edificio). En
+B 0xdd50 SCREEN 7 eso cae en las lineas 240 a 245 de la pagina 0, debajo de lo que se ve. Los cinco dibujos de FONT.DAT (16 x 12 puntos cada uno, en
+B 0xdd50 fila) estan arriba a la izquierda de la pagina 1. La rutina copia 81 dibujos, uno por casilla, con la orden LMMM del VDP.
+B 0xdd50 
+B 0xdd50 El BASIC deja en 0xDD6E y 0xDD6F la casilla de arriba a la izquierda (de 1 a 28) y llama con USR. Lo que le pasa entre parentesis (8 o 0)
+B 0xdd50 no se mira. Al acabar la partida, MAIN usa estas mismas direcciones (0xDD50 en adelante) para dejarle a END las bajas: INI vuelve a cargar
+B 0xdd50 el fichero cada vez.
+L 0xdd50 pinta_ventana
+C 0xdd50 Por encima de las variables
+
+B 0xdd53 LAS QUINCE CASILLAS DE LA ORDEN DEL VDP: los registros 32 a 46, tal como se mandan
+D 0xdd53 0xdd62 orden_vdp  Origen X (el terreno, por 16) y origen Y (0x0100: la pagina 1); destino X y destino Y; ancho 16 y alto 12; color y sentido (0); y la orden, 0x90 (LMMM)
+F 0xdd53 w2,w2,w2,3
+D 0xdd62 0xdd64 sin_leer_1  Dos ceros que no lee nadie
+D 0xdd64 0xdd66 base_mapa  Donde empieza el mapa en la VRAM: 0xF000
+F 0xdd64 w1
+D 0xdd66 0xdd68 dir_casilla  La casilla que se esta mirando, en la VRAM
+F 0xdd66 w1
+D 0xdd68 0xdd6a pila_guardada  La pila del BASIC, mientras dura la rutina
+F 0xdd68 w1
+D 0xdd6a 0xdd6c ventana_x  Donde se pinta la ventana: trae 10; INI pone 48 (linea 58)
+F 0xdd6a w1
+D 0xdd6c 0xdd6e ventana_y  Lo mismo hacia abajo: trae 10; INI pone 27 (linea 56)
+F 0xdd6c w1
+D 0xdd6e 0xdd6f casilla_x  La primera columna del mapa que se ve, desde 1 (la pone el BASIC)
+D 0xdd6f 0xdd70 casilla_y  La primera fila, desde 1
+D 0xdd70 0xdd71 ancho_mapa  36: las casillas de cada fila del mapa
+D 0xdd71 0xdd74 sin_leer_2  36 (el alto del mapa, seguramente), 22 y 18: nadie los lee
+F 0xdd71 3
+
+B 0xdd74 LA RUTINA: nueve filas de nueve casillas. B es la columna y C la fila, de 0 a 8
+L 0xdd74 pinta
+C 0xdd74 Sin interrupciones: la de la BIOS lee el registro de estado 0, y aqui se cambia al 2
+C 0xdd75 La pila del BASIC, a un lado...
+C 0xdd79 ...y otra propia, debajo del programa: baja hasta 0xDD40 y no llega a lo que AUTOEXEC deja en 0xDD2E
+C 0xdd7f En la 0x0006 de la BIOS esta el puerto para leer del VDP
+C 0xdd83 Y en la 0x0007, el de escribir
+L 0xdd87 otra_casilla
+C 0xdd8c La casilla de la derecha
+C 0xdd92 Fin de la fila: a la columna 0 de la de abajo
+C 0xdd9b El VDP, como lo espera la BIOS: mirando el estado 0
+C 0xdda0 De vuelta a la pila del BASIC
+
+B 0xdda6 UNA CASILLA: calcula donde va, mira que terreno es y manda la copia
+L 0xdda6 pinta_casilla  Entra con la columna en B y la fila en C (0 a 8)
+C 0xdda6 El ancho de un dibujo, 16...
+C 0xdda9 ...por la columna
+C 0xddb1 Destino X
+C 0xddb5 multiplica usa B: ahora, la fila
+C 0xddb6 El alto, 12
+C 0xddc1 Destino Y
+C 0xddc5 La fila del mapa: la primera que se ve, menos uno, mas la de la ventana
+C 0xddcc Por 36 casillas
+C 0xddd2 Mas 0xF000
+C 0xddd7 Y mas la columna
+C 0xdde1 La direccion queda apuntada, pero nadie la vuelve a leer
+C 0xdde4 El terreno, de 1 a 5
+C 0xdde9 Los dibujos se cuentan desde 0
+C 0xddec Cada uno, 16 puntos mas a la derecha
+C 0xddf5 Origen Y: la primera linea de la pagina 1
+C 0xddfc Y se manda
+
+B 0xde00 HL = A x B, a base de sumas y desplazamientos (el Z80 no sabe multiplicar)
+L 0xde00 multiplica
+C 0xde02 Los ocho bits de B salen por arriba, de uno en uno
+C 0xde09 Dobla lo que lleva y saca el bit siguiente
+C 0xde0c Si era un 1, suma A
+
+B 0xde12 EL VDP
+L 0xde12 lee_estado  A = el registro de estado A
+C 0xde13 0x80 + 15: el registro que elige cual se lee
+C 0xde18 El puerto de los registros es el siguiente al de los datos
+L 0xde25 escribe_registro  Registro B = A
+C 0xde2d El bit 7 dice que es un registro y no una direccion
+L 0xde33 manda_orden  Espera a que el VDP acabe la copia anterior y le manda la siguiente
+C 0xde33 Estado 2, bit 0: ocupado
+C 0xde3d Del registro 32...
+C 0xde3f ...quince seguidos; con el ultimo, el 46, arranca
+L 0xde44 otro_registro
+L 0xde4f lee_vram  A = el byte HL de la VRAM
+C 0xde51 Los dos bits altos de la direccion van al registro 14
+C 0xde5e La parte baja...
+C 0xde63 ...y la alta sin esos dos bits: a 0 el 6, que es leer
+D 0xde6e 0xde6f sobra  Un byte de mas al final del fichero: nadie llega aqui
+
+# comentarios de mas
+C 0xdd7c Los tres a cero: columna 0, fila 0
+C 0xdd88 Un dibujo, donde toque
+C 0xdd8d Tras la novena columna...
+C 0xdd90 ...se acaba la fila
+C 0xdd94 La fila siguiente
+C 0xdd95 Son nueve
+C 0xdd9d Registro 15 = 0
+C 0xddac Mas el borde izquierdo de la ventana
+C 0xddb0 HL: la columna en puntos
+C 0xddb4 B se necesita entera para multiplicar
+C 0xddb9 HL: 12 por la fila
+C 0xddbc Mas el borde de arriba
+C 0xddc9 A: la fila del mapa, desde 0
+C 0xddcf HL: donde empieza esa fila
+C 0xdddc A: la columna del mapa, desde 0
+C 0xdde0 HL: la casilla, en la VRAM
+C 0xdde7 Solo tres bits
+C 0xddef HL: por donde empieza el dibujo en la fila de FONT.DAT
+C 0xddf2 Origen X
+C 0xddf8 Se vuelve a poner cada vez, aunque no cambia
+C 0xde04 DE = A; HL empieza con B arriba y nada abajo
+C 0xde07 Ocho vueltas
+C 0xde15 El primer puerto de escribir, que da la BIOS
+C 0xde19 Primero el valor...
+C 0xde1b ...y luego el numero de registro
+C 0xde1d El puerto de leer
+C 0xde21 Un byte: el estado pedido
+C 0xde2a El valor
+C 0xde2f El registro, con su bit 7
+C 0xde38 Mientras este a 1, a esperar
+C 0xde41 Por las quince casillas
+C 0xde45 Cada una, a su registro
+C 0xde52 Los bits 15 y 14, a los dos de abajo
+C 0xde58 Registro 14: el bloque de 16 KB
+C 0xde6a El byte
